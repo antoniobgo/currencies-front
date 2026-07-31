@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { CurrencyDailyCloseResponse } from '@/types'
+import { formatCurrency } from '@/utils/format'
 import {
   CategoryScale,
   Chart as ChartJS,
@@ -12,7 +13,6 @@ import {
 } from 'chart.js'
 import { computed } from 'vue'
 import { Line } from 'vue-chartjs'
-import { formatCurrency } from '@/utils/format'
 
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Tooltip, Filler)
 
@@ -43,7 +43,7 @@ const options: ChartOptions<'line'> = {
   plugins: {
     legend: { display: false },
     tooltip: {
-      callbacks: { label: ctx => `  ${formatCurrency(Number(ctx.raw), 2)}` },
+      callbacks: { label: ctx => `  ${formatCurrency(Number(ctx.raw))}` },
     },
   },
   scales: {
@@ -53,7 +53,7 @@ const options: ChartOptions<'line'> = {
     },
     y: {
       grid: { color: 'rgba(0,0,0,0.04)' },
-      ticks: { callback: v => formatCurrency(Number(v), 2), font: { size: 11 } },
+      ticks: { callback: v => formatCurrency(Number(v)), font: { size: 11 } },
     },
   },
 }
