@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { onMounted } from 'vue'
-import { useQuotesStore } from '@/stores/quotes'
 import CurrencyCard from '@/components/CurrencyCard.vue'
+import SkeletonCurrencyCard from '@/components/SkeletonCurrencyCard.vue'
 import SyncStatus from '@/components/SyncStatus.vue'
+import { useQuotesStore } from '@/stores/quotes'
+import { onMounted } from 'vue'
 
 const quotesStore = useQuotesStore()
 
@@ -23,7 +24,13 @@ onMounted(() => quotesStore.fetchLatestAll())
       v-if="quotesStore.loadingLatest"
       class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"
     >
-      <div v-for="n in 4" :key="n" class="bg-gray-100 rounded-xl h-36 animate-pulse" />
+      <div
+        v-for="n in 4"
+        :key="n"
+        class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm animate-pulse"
+      >
+        <SkeletonCurrencyCard/>
+      </div>
     </div>
 
     <div
