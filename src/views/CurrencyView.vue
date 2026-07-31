@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import HistoryChart from '@/components/HistoryChart.vue'
 import IntradayChart from '@/components/IntradayChart.vue'
+import SkeletonChart from '@/components/SkeletonChart.vue'
+import SkeletonSummaryCards from '@/components/SkeletonSummaryCards.vue'
 import SummaryCards from '@/components/SummaryCards.vue'
 import { useQuotesStore } from '@/stores/quotes'
 import { formatCurrency, formatPercent } from '@/utils/format'
@@ -105,10 +107,26 @@ watch(code, loadData)
           ↑ {{ formatCurrency(Number(latestQuote.high)) }} &nbsp;·&nbsp; ↓ {{ formatCurrency(Number(latestQuote.low)) }}
         </p>
       </div>
+      <div v-else-if="loading" class="sm:text-right animate-pulse">
+        <div class="h-8 w-28 bg-gray-200 rounded ml-auto" />
+        <div class="h-3 w-36 bg-gray-100 rounded mt-2 ml-auto" />
+      </div>
     </div>
 
-    <div v-if="loading" class="flex items-center justify-center py-24 text-gray-400 text-sm">
-      Carregando...
+    <div v-if="loading" class="space-y-6">
+      <section>
+        <SkeletonSummaryCards />
+      </section>
+
+      <section class="bg-white border border-gray-200 rounded-xl p-5">
+        <h2 class="text-sm font-semibold text-gray-700 mb-4">Histórico de fechamentos</h2>
+        <SkeletonChart />
+      </section>
+
+      <section class="bg-white border border-gray-200 rounded-xl p-5">
+        <h2 class="text-sm font-semibold text-gray-700 mb-4">Variação de hoje (intraday)</h2>
+        <SkeletonChart />
+      </section>
     </div>
 
     <div v-else class="space-y-6">
