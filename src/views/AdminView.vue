@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { adminApi } from '@/api/admin'
 import { useCurrenciesStore } from '@/stores/currencies'
 import { useSyncStore } from '@/stores/sync'
-import { adminApi } from '@/api/admin'
+import { onMounted, ref } from 'vue'
 
 const currenciesStore = useCurrenciesStore()
 const syncStore = useSyncStore()
@@ -64,7 +64,7 @@ async function importHistory() {
         <button
           type="submit"
           :disabled="addLoading"
-          class="bg-indigo-600 text-white text-sm px-4 py-2 rounded-lg hover:bg-indigo-700 disabled:opacity-50 font-medium transition-colors"
+          class="bg-indigo-600 text-white text-sm px-4 py-2 rounded-lg hover:bg-indigo-700 disabled:opacity-50 font-medium transition-colors cursor-pointer"
         >
           {{ addLoading ? 'Adicionando...' : 'Adicionar' }}
         </button>
@@ -90,7 +90,7 @@ async function importHistory() {
           </div>
           <button
             @click="currenciesStore.remove(currency.code)"
-            class="text-xs text-red-500 hover:text-red-700 font-medium px-2 py-1 rounded hover:bg-red-50 transition-colors"
+            class="text-xs text-red-500 hover:text-red-700 font-medium px-2 py-1 rounded hover:bg-red-50 transition-colors cursor-pointer"
           >
             Remover
           </button>
@@ -117,7 +117,7 @@ async function importHistory() {
         <button
           @click="syncStore.syncNow()"
           :disabled="syncStore.syncing"
-          class="shrink-0 bg-indigo-600 text-white text-sm px-4 py-2 rounded-lg hover:bg-indigo-700 disabled:opacity-50 font-medium transition-colors"
+          class="shrink-0 bg-indigo-600 text-white text-sm px-4 py-2 rounded-lg hover:bg-indigo-700 disabled:opacity-50 font-medium transition-colors cursor-pointer"
         >
           {{ syncStore.syncing ? 'Sincronizando...' : 'Sincronizar agora' }}
         </button>
@@ -134,7 +134,7 @@ async function importHistory() {
         <button
           @click="importHistory"
           :disabled="importLoading"
-          class="bg-amber-500 text-white text-sm px-4 py-2 rounded-lg hover:bg-amber-600 disabled:opacity-50 font-medium transition-colors"
+          class="bg-amber-500 text-white text-sm px-4 py-2 rounded-lg hover:bg-amber-600 disabled:opacity-50 font-medium transition-colors cursor-pointer"
         >
           {{ importLoading ? 'Importando...' : 'Importar histórico' }}
         </button>

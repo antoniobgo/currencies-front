@@ -79,7 +79,7 @@ watch(code, loadData)
   <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8">
     <button
       @click="router.back()"
-      class="text-sm text-indigo-600 hover:text-indigo-800 font-medium mb-5 flex items-center gap-1 transition-colors"
+      class="text-sm text-indigo-600 hover:text-indigo-800 font-medium mb-5 flex items-center gap-1 transition-colors cursor-pointer"
     >
       ← Voltar
     </button>
@@ -141,7 +141,7 @@ watch(code, loadData)
               :class="
                 period === p.value
                   ? 'bg-indigo-600 text-white'
-                  : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                  : 'bg-gray-100 text-gray-600 hover:bg-gray-200 cursor-pointer'
               "
               class="text-xs px-2.5 py-1 rounded-lg font-medium transition-colors"
             >
