@@ -44,3 +44,7 @@ export interface SyncStatusDTO {
   lastSyncAt: string | null
   lastSyncCount: number
 }
+
+export interface LoginResponse {
+  token: string
+}
