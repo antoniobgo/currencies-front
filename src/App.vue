@@ -1,7 +1,15 @@
 <script setup lang="ts">
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
+import { useAuthStore } from '@/stores/auth'
 
 const route = useRoute()
+const router = useRouter()
+const authStore = useAuthStore()
+
+function logout() {
+  authStore.logout()
+  router.push({ name: 'admin-login' })
+}
 </script>
 
 <template>
@@ -36,6 +44,13 @@ const route = useRoute()
             >
               Administração
             </RouterLink>
+            <button
+              v-if="authStore.isAuthenticated"
+              @click="logout"
+              class="text-sm font-medium px-3 py-1.5 rounded-lg text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors cursor-pointer"
+            >
+              Sair
+            </button>
           </div>
         </div>
       </div>
